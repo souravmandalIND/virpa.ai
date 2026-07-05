@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virpa – Your Virtual AI Assistant</title>
+<meta name="description" content="Virpa — your AI-powered virtual assistant designed to help you generate more leads, close more sales, and grow your business.">
+<link rel="icon" href="https://virpa.ai/wp-content/uploads/2025/11/cropped-Icon_4-scaled-1-270x270.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   VIRPA — PREMIUM BRAND SYSTEM
+   Primary  : #3A0342  (deep royal purple)
+   Gradient : #8E2CDC → #3A0342
+   Neutral  : White
+   ============================================================ */
+:root{
+  --primary:      #3A0342;
+  --primary-90:   #4A0854;
+  --violet:       #8E2CDC;
+  --violet-soft:  #B06AF0;
+  --grad:         linear-gradient(120deg,#8E2CDC 0%,#5C0F86 55%,#3A0342 100%);
+  --grad-rev:     linear-gradient(120deg,#3A0342 0%,#5C0F86 45%,#8E2CDC 100%);
+  --grad-live:    linear-gradient(270deg,#8E2CDC,#3A0342,#B06AF0,#5C0F86,#8E2CDC);
+  --white:        #FFFFFF;
+  --paper:        #FBF8FE;             /* whisper-purple white   */
+  --ink:          #24052B;             /* text on white          */
+  --ink-soft:     #6E5B76;             /* muted text on white    */
+  --on-dark:      #F6EFFB;
+  --on-dark-muted:#C9A9DB;
+  --line-light:   rgba(58,3,66,.10);
+  --line-dark:    rgba(255,255,255,.14);
+  --shadow-lg:    0 34px 90px -20px rgba(58,3,66,.35);
+  --r:            22px;
+  --f-display:    'Sora', sans-serif;
+  --f-body:       'Manrope', sans-serif;
+  --max:          1180px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.68;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video,iframe{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+::selection{background:#8E2CDC;color:#fff}
+
+/* ---------- scroll progress ---------- */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad-rev);z-index:100;box-shadow:0 0 14px rgba(142,44,220,.7)}
+
+/* ---------- film grain ---------- */
+.grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 7s steps(10) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-2%)}80%{transform:translate(3%,3%)}}
+
+/* ---------- helpers ---------- */
+.wrap{width:min(var(--max),91%);margin-inline:auto}
+.label{font-family:var(--f-display);font-size:.7rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;display:inline-flex;align-items:center;gap:.7rem}
+.label.on-white{color:#8E2CDC}
+.label.on-dark{color:var(--violet-soft)}
+.label i{width:30px;height:2px;background:var(--grad-rev);border-radius:2px;display:inline-block}
+.grad-text{background:var(--grad-rev);-webkit-background-clip:text;background-clip:text;color:transparent}
+.live-text{background:var(--grad-live);background-size:400% 400%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:liveflow 9s ease infinite}
+@keyframes liveflow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+section{position:relative;padding:clamp(4.5rem,9vw,8rem) 0}
+.sec-title{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,4.4vw,3.3rem);line-height:1.08;letter-spacing:-.025em;margin:1rem 0 1.1rem}
+.sec-sub{color:var(--ink-soft);max-width:620px;font-size:clamp(1rem,1.4vw,1.12rem)}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.16,.7,.2,1),transform .9s cubic-bezier(.16,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
+  html{scroll-behavior:auto}
+  .grain{display:none}
+}
+
+/* ---------- nav ---------- */
+header{position:fixed;inset:0 0 auto;z-index:70;transition:.35s}
+header.scrolled{background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 1px 0 var(--line-light)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:82px}
+.nav-logo img{height:48px;width:auto}
+.nav-links{display:flex;gap:2.3rem;list-style:none}
+.nav-links a{font-weight:600;font-size:.93rem;color:var(--ink-soft);position:relative;transition:color .25s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-7px;height:2px;width:0;background:var(--grad-rev);border-radius:2px;transition:width .32s}
+.nav-links a:hover{color:var(--primary)}
+.nav-links a:hover::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:.9rem}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;font-family:var(--f-display);font-weight:700;font-size:.95rem;padding:.95rem 2rem;border-radius:999px;cursor:pointer;border:none;transition:transform .3s,box-shadow .3s,color .3s,background .3s;will-change:transform;overflow:hidden}
+.btn:focus-visible,a:focus-visible{outline:3px solid #8E2CDC;outline-offset:3px}
+.btn-grad{background:var(--grad);color:#fff;box-shadow:0 14px 34px -8px rgba(142,44,220,.55)}
+.btn-grad::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn-grad:hover::before{transform:translateX(120%)}
+.btn-grad:hover{transform:translateY(-3px);box-shadow:0 22px 50px -10px rgba(142,44,220,.65)}
+.btn-line{background:transparent;color:var(--primary);border:1.6px solid rgba(58,3,66,.25)}
+.btn-line:hover{border-color:#8E2CDC;color:#8E2CDC}
+.btn-white{background:#fff;color:var(--primary)}
+.btn-white:hover{transform:translateY(-3px);box-shadow:0 20px 44px -12px rgba(0,0,0,.4)}
+.hamburger{display:none;width:46px;height:46px;border-radius:12px;border:1.5px solid rgba(58,3,66,.2);background:#fff;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.hamburger span{width:20px;height:2px;background:var(--primary);transition:.3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.m-menu{display:none;position:fixed;top:82px;left:0;right:0;z-index:69;background:rgba(255,255,255,.97);backdrop-filter:blur(20px);box-shadow:0 20px 40px rgba(58,3,66,.12);padding:1.4rem 5%;flex-direction:column;gap:1rem}
+.m-menu.open{display:flex}
+.m-menu a{font-family:var(--f-display);font-weight:700;font-size:1.05rem;padding:.5rem 0;border-bottom:1px solid var(--line-light)}
+
+/* ---------- HERO (deep purple stage) ---------- */
+.hero{background:var(--primary);color:var(--on-dark);min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;padding:9.5rem 0 0}
+.hero .aurora{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;pointer-events:none;mix-blend-mode:screen}
+.a1{width:640px;height:640px;background:#8E2CDC;top:-18%;left:-12%;animation:float1 16s ease-in-out infinite}
+.a2{width:520px;height:520px;background:#B06AF0;bottom:-24%;right:-10%;animation:float2 19s ease-in-out infinite;opacity:.4}
+.a3{width:380px;height:380px;background:#5C0F86;top:30%;right:22%;animation:float3 14s ease-in-out infinite;opacity:.5}
+@keyframes float1{50%{transform:translate(9%,12%) scale(1.12)}}
+@keyframes float2{50%{transform:translate(-10%,-9%) scale(1.15)}}
+@keyframes float3{50%{transform:translate(-14%,10%) scale(.9)}}
+.hero .rings{position:absolute;inset:0;pointer-events:none;
+  background:repeating-radial-gradient(circle at 50% 120%,transparent 0 110px,rgba(255,255,255,.045) 110px 111px);
+  mask-image:linear-gradient(#000 40%,transparent);-webkit-mask-image:linear-gradient(#000 40%,transparent)}
+#spot{position:absolute;inset:0;pointer-events:none;background:radial-gradient(360px circle at var(--mx,50%) var(--my,35%),rgba(176,106,240,.16),transparent 70%)}
+.hero-badge{display:inline-flex;align-items:center;gap:.9rem;border:1px solid var(--line-dark);background:rgba(255,255,255,.05);backdrop-filter:blur(8px);border-radius:999px;padding:.55rem 1.3rem;font-family:var(--f-display);font-size:.72rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--on-dark-muted)}
+.hero-badge b{color:#fff;font-weight:700}
+.dotgap{width:4px;height:4px;border-radius:50%;background:var(--violet-soft)}
+.hero h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2.6rem,6.4vw,5rem);line-height:1.04;letter-spacing:-.03em;margin:1.6rem auto 1.3rem;max-width:15ch}
+.hero .lede{color:var(--on-dark-muted);font-size:clamp(1.02rem,1.6vw,1.22rem);max-width:600px;margin:0 auto 2.4rem}
+.hero .lede strong{color:#fff;font-weight:700}
+.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.hero-logo-glass{margin:3.6rem auto 0;max-width:520px;width:88%;border-radius:calc(var(--r) + 6px);border:1px solid var(--line-dark);background:rgba(255,255,255,.05);backdrop-filter:blur(14px);padding:2rem 2.4rem;box-shadow:0 40px 100px -30px rgba(0,0,0,.6);animation:hover-bob 6s ease-in-out infinite}
+@keyframes hover-bob{50%{transform:translateY(-10px)}}
+.hero-logo-glass img{margin-inline:auto;filter:drop-shadow(0 10px 30px rgba(142,44,220,.45))}
+/* marquee band */
+.band{width:100%;margin-top:4.6rem;border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);background:rgba(0,0,0,.22);overflow:hidden;padding:1.05rem 0}
+.band-track{display:flex;gap:3.4rem;width:max-content;animation:marq 26s linear infinite}
+.band span{font-family:var(--f-display);font-weight:700;font-size:.8rem;letter-spacing:.34em;text-transform:uppercase;color:var(--on-dark-muted);white-space:nowrap;display:flex;align-items:center;gap:3.4rem}
+.band span::after{content:"✦";color:var(--violet-soft);letter-spacing:0}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- FOUNDER (white editorial) ---------- */
+.founder-sec{background:var(--white)}
+.founder-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2.5rem,6vw,5.5rem);align-items:center}
+.f-photo{position:relative;max-width:400px;justify-self:center}
+.f-photo::before{content:"";position:absolute;inset:-16px;border-radius:28px;background:var(--grad-live);background-size:400% 400%;animation:liveflow 10s ease infinite;filter:blur(2px);opacity:.9;z-index:0}
+.f-photo img{position:relative;z-index:1;border-radius:20px;width:100%;box-shadow:var(--shadow-lg)}
+.f-photo .tag{position:absolute;z-index:2;bottom:-18px;left:50%;transform:translateX(-50%);background:#fff;border-radius:14px;padding:.7rem 1.4rem;box-shadow:0 16px 40px -10px rgba(58,3,66,.3);font-family:var(--f-display);font-weight:700;font-size:.86rem;white-space:nowrap}
+.f-photo .tag small{display:block;font-family:var(--f-body);font-weight:600;color:var(--ink-soft);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.founder-copy p{color:var(--ink-soft);margin-bottom:1.05rem}
+.founder-copy p strong{color:var(--primary);font-weight:700}
+.pull-quote{font-family:var(--f-display);font-weight:700;font-size:clamp(1.2rem,2.2vw,1.55rem);line-height:1.4;letter-spacing:-.015em;color:var(--primary);border-left:4px solid;border-image:var(--grad-rev) 1;padding-left:1.4rem;margin:1.7rem 0}
+.stats{display:flex;gap:2.8rem;flex-wrap:wrap;margin-top:2.2rem}
+.stat b{font-family:var(--f-display);font-weight:800;font-size:2.2rem;letter-spacing:-.03em;display:block}
+.stat span{font-size:.74rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+.watch{display:inline-flex;align-items:center;gap:.9rem;margin-top:2rem;font-family:var(--f-display);font-weight:700;color:#8E2CDC}
+.watch .pl{width:52px;height:52px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;box-shadow:0 12px 30px -8px rgba(142,44,220,.6);transition:transform .3s}
+.watch:hover .pl{transform:scale(1.1) rotate(8deg)}
+
+/* ---------- FEATURES (bento on whisper paper) ---------- */
+.features-sec{background:linear-gradient(180deg,var(--white),var(--paper) 18% 82%,var(--white))}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:1.15rem;margin-top:3rem}
+.b-card{grid-column:span 2;background:#fff;border:1px solid var(--line-light);border-radius:var(--r);padding:2rem 1.8rem;position:relative;overflow:hidden;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s;transform-style:preserve-3d}
+.b-card:hover{box-shadow:0 26px 60px -18px rgba(58,3,66,.28)}
+.b-card.wide{grid-column:span 3}
+.b-card::after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(142,44,220,.09),transparent 65%);opacity:0;transition:opacity .4s;pointer-events:none}
+.b-card:hover::after{opacity:1}
+.b-ico{width:52px;height:52px;border-radius:15px;background:var(--grad);display:grid;place-items:center;margin-bottom:1.2rem;box-shadow:0 10px 24px -8px rgba(142,44,220,.5)}
+.b-ico svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.b-card h3{font-family:var(--f-display);font-weight:700;font-size:1.14rem;letter-spacing:-.01em;margin-bottom:.45rem}
+.b-card p{color:var(--ink-soft);font-size:.94rem}
+.roi-strip{margin-top:1.15rem;grid-column:1/-1;border-radius:var(--r);padding:1.7rem 2.2rem;background:var(--grad);color:#fff;font-family:var(--f-display);font-weight:600;font-size:clamp(1rem,1.8vw,1.2rem);line-height:1.5;position:relative;overflow:hidden}
+.roi-strip::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);transform:translateX(-120%);animation:sweep 5s ease-in-out infinite}
+@keyframes sweep{40%,100%{transform:translateX(120%)}}
+
+/* ---------- SYSTEMS (deep purple, accordion) ---------- */
+.sys-sec{background:var(--primary);color:var(--on-dark);overflow:hidden}
+.sys-sec .aurora{position:absolute;border-radius:50%;filter:blur(100px);pointer-events:none;mix-blend-mode:screen}
+.sys-sec .s1{width:560px;height:560px;background:#8E2CDC;top:-25%;right:-14%;opacity:.35;animation:float2 18s ease-in-out infinite}
+.sys-sec .s2{width:440px;height:440px;background:#B06AF0;bottom:-25%;left:-12%;opacity:.22;animation:float1 22s ease-in-out infinite}
+.acc{margin-top:2.8rem;display:flex;flex-direction:column;gap:.9rem;position:relative;z-index:1}
+.acc-item{border:1px solid var(--line-dark);border-radius:18px;background:rgba(255,255,255,.045);backdrop-filter:blur(8px);overflow:hidden;transition:border-color .35s,background .35s}
+.acc-item.active{border-color:rgba(176,106,240,.55);background:rgba(142,44,220,.10)}
+.acc-head{width:100%;display:flex;align-items:center;gap:1.4rem;padding:1.5rem 1.8rem;background:none;border:none;cursor:pointer;text-align:left;color:var(--on-dark)}
+.acc-num{font-family:var(--f-display);font-weight:800;font-size:.95rem;letter-spacing:.08em;background:var(--grad-rev);-webkit-background-clip:text;background-clip:text;color:transparent;min-width:38px}
+.acc-head h3{font-family:var(--f-display);font-weight:700;font-size:clamp(1.02rem,2vw,1.3rem);letter-spacing:-.01em;flex:1}
+.acc-x{width:34px;height:34px;border-radius:50%;border:1.4px solid var(--line-dark);display:grid;place-items:center;flex:none;transition:transform .4s,background .35s,border-color .35s;font-size:1.1rem;line-height:1;color:var(--on-dark-muted)}
+.acc-item.active .acc-x{transform:rotate(45deg);background:var(--grad);border-color:transparent;color:#fff}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.7,.2,1)}
+.acc-body p{padding:0 1.8rem 1.7rem calc(1.8rem + 38px + 1.4rem);color:var(--on-dark-muted);max-width:760px}
+
+/* ---------- WHY / PROOF (white) ---------- */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,5vw,4.5rem);align-items:center}
+.why-video{position:relative;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-lg)}
+.why-video::before{content:"";position:absolute;inset:-2px;border-radius:inherit;background:var(--grad-live);background-size:400% 400%;animation:liveflow 11s ease infinite;z-index:0}
+.why-video video{position:relative;z-index:1;border-radius:calc(var(--r) - 3px);margin:3px;width:calc(100% - 6px)}
+.why-quote{font-family:var(--f-display);font-weight:700;font-size:clamp(1.3rem,2.6vw,1.8rem);line-height:1.35;letter-spacing:-.02em;margin:1.3rem 0 1.4rem}
+.trust-pill{display:inline-flex;align-items:center;gap:.7rem;border:1.5px solid rgba(142,44,220,.3);background:rgba(142,44,220,.06);border-radius:999px;padding:.6rem 1.3rem;font-family:var(--f-display);font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#8E2CDC}
+.pulse{width:9px;height:9px;border-radius:50%;background:#8E2CDC;box-shadow:0 0 0 0 rgba(142,44,220,.5);animation:pulse 2.1s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(142,44,220,0)}100%{box-shadow:0 0 0 0 rgba(142,44,220,0)}}
+
+/* ---------- PRICING ---------- */
+.price-sec{background:linear-gradient(180deg,var(--white),var(--paper))}
+.price-grid{display:grid;grid-template-columns:.52fr .48fr;gap:1.6rem;margin-top:3rem;align-items:stretch}
+.p-card{position:relative;border-radius:calc(var(--r) + 6px);background:var(--primary);color:var(--on-dark);padding:2.7rem 2.5rem;overflow:hidden;display:flex;flex-direction:column}
+.p-card .aurora{position:absolute;width:420px;height:420px;border-radius:50%;background:#8E2CDC;filter:blur(90px);opacity:.4;top:-30%;right:-20%;mix-blend-mode:screen;animation:float3 14s ease-in-out infinite}
+.p-inner{position:relative;z-index:1;display:flex;flex-direction:column;flex:1}
+.p-tag{font-family:var(--f-display);font-weight:700;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--violet-soft);margin-bottom:1.2rem}
+.p-num{font-family:var(--f-display);font-weight:800;font-size:clamp(3.4rem,6vw,4.8rem);letter-spacing:-.04em;line-height:1}
+.p-num small{font-size:.3em;font-weight:600;color:var(--on-dark-muted);letter-spacing:0}
+.p-terms{color:var(--on-dark-muted);margin:1rem 0 1.9rem;font-size:.96rem}
+.p-list{list-style:none;display:flex;flex-direction:column;gap:.95rem;margin-bottom:2.3rem}
+.p-list li{display:flex;gap:.9rem;align-items:flex-start;font-weight:600;font-size:.98rem}
+.p-list .tick{flex:none;width:24px;height:24px;border-radius:8px;background:var(--grad);display:grid;place-items:center;margin-top:.1rem}
+.p-list .tick svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.p-card .btn{margin-top:auto}
+.book-shell{border-radius:calc(var(--r) + 6px);border:1px solid var(--line-light);background:#fff;box-shadow:var(--shadow-lg);padding:1.1rem;display:flex;flex-direction:column}
+.book-shell iframe{border:0;border-radius:14px;min-height:600px;flex:1;width:100%}
+
+/* ---------- FINAL CTA ---------- */
+.final-sec{padding:clamp(4rem,8vw,7rem) 0}
+.final-panel{position:relative;border-radius:32px;background:var(--grad);color:#fff;text-align:center;padding:clamp(3.5rem,7vw,6rem) clamp(1.5rem,5vw,4rem);overflow:hidden;box-shadow:0 40px 110px -30px rgba(58,3,66,.55)}
+.final-panel .rings{position:absolute;inset:0;background:repeating-radial-gradient(circle at 50% -40%,transparent 0 90px,rgba(255,255,255,.07) 90px 91px);pointer-events:none}
+.final-panel h2{font-family:var(--f-display);font-weight:800;font-size:clamp(2.2rem,5.4vw,3.8rem);letter-spacing:-.03em;line-height:1.06;margin-bottom:1.2rem;position:relative}
+.final-panel p{color:rgba(255,255,255,.82);max-width:540px;margin:0 auto 2rem;position:relative}
+.final-trio{display:flex;justify-content:center;gap:.9rem;flex-wrap:wrap;margin-bottom:2rem;position:relative}
+.final-trio span{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);backdrop-filter:blur(6px);border-radius:999px;padding:.55rem 1.3rem;font-family:var(--f-display);font-weight:700;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
+.final-auto{font-family:var(--f-display);font-weight:800;font-size:1.4rem;letter-spacing:-.01em;margin-bottom:2.3rem;position:relative}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--primary);color:var(--on-dark);padding:4.5rem 0 2rem;position:relative;overflow:hidden}
+footer .aurora{position:absolute;width:500px;height:500px;border-radius:50%;background:#8E2CDC;filter:blur(110px);opacity:.22;bottom:-45%;left:30%;mix-blend-mode:screen}
+.f-grid{display:grid;grid-template-columns:1.3fr .6fr .7fr;gap:3rem;position:relative;z-index:1}
+.f-grid img{height:58px;width:auto;margin-bottom:1.2rem}
+.f-grid p{color:var(--on-dark-muted);font-size:.93rem;max-width:340px}
+.f-grid h4{font-family:var(--f-display);font-weight:700;font-size:.95rem;margin-bottom:1.2rem}
+.f-grid ul{list-style:none;display:flex;flex-direction:column;gap:.65rem}
+.f-grid ul a,.f-grid ul li{color:var(--on-dark-muted);font-size:.92rem;transition:color .25s}
+.f-grid ul a:hover{color:#fff}
+.f-bottom{margin-top:3.2rem;padding-top:1.7rem;border-top:1px solid var(--line-dark);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;color:var(--on-dark-muted);font-size:.85rem;position:relative;z-index:1}
+.f-bottom a:hover{color:#fff}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .founder-grid,.why-grid,.price-grid{grid-template-columns:1fr}
+  .b-card,.b-card.wide{grid-column:span 3}
+  .nav-links,.nav-right .btn-line{display:none}
+  .hamburger{display:flex}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .f-photo{max-width:340px}
+}
+@media (max-width:620px){
+  .b-card,.b-card.wide{grid-column:1/-1}
+  .f-grid{grid-template-columns:1fr}
+  .nav-right .btn{padding:.75rem 1.3rem;font-size:.85rem}
+  .acc-body p{padding-left:1.8rem}
+  .hero{padding-top:8rem}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ================= NAV ================= -->
+<header id="header">
+  <div class="wrap nav">
+    <a class="nav-logo" href="#home" aria-label="Virpa home">
+      <img src="https://virpa.ai/wp-content/uploads/2025/11/Logo-have-to-use-768x263.png" alt="Virpa logo">
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#our_system">Our System</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#who_uses_virpa">Who Uses Virpa</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="btn btn-line" href="http://app.virpa.ai">Log In</a>
+      <a class="btn btn-grad" href="#book_a_demo">Book a Demo</a>
+      <button class="hamburger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<nav class="m-menu" id="mMenu">
+  <a href="#home">Home</a>
+  <a href="#our_system">Our System</a>
+  <a href="#features">Features</a>
+  <a href="#who_uses_virpa">Who Uses Virpa</a>
+  <a href="http://app.virpa.ai">Log In</a>
+  <a href="#book_a_demo" style="color:#8E2CDC">Book a Demo →</a>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div>
+  <div class="rings" aria-hidden="true"></div>
+  <div id="spot" aria-hidden="true"></div>
+
+  <div class="wrap" style="position:relative;z-index:1">
+    <div class="hero-badge rv"><b>Built</b><i class="dotgap"></i><b>Tested</b><i class="dotgap"></i><b>Proven</b></div>
+    <h1 class="rv" style="transition-delay:.08s">Your <span class="live-text">Virtual AI</span> Assistant, Built to Grow Your Business</h1>
+    <p class="lede rv" style="transition-delay:.16s">Welcome to Virpa — your AI-powered virtual assistant designed to help you <strong>generate more leads, close more sales, and grow your business</strong> without increasing your marketing spend. By business owners, for business owners.</p>
+    <div class="hero-actions rv" style="transition-delay:.24s">
+      <a class="btn btn-grad" href="#book_a_demo">Book a 1-to-1 Demo</a>
+      <a class="btn btn-white" href="https://virpa.ai/wp-content/uploads/2025/11/IMG_4176.mp4" target="_blank" rel="noopener">▶ &nbsp;Why I Built Virpa</a>
+    </div>
+    <div class="hero-logo-glass rv" style="transition-delay:.32s">
+      <img src="https://virpa.ai/wp-content/uploads/2025/11/0f0a4044d61f6bae1c4a479a9e8aca697b4d9a37-1024x351.png" alt="Virpa — Your Virtual AI Assistant">
+    </div>
+  </div>
+
+  <div class="band" aria-hidden="true">
+    <div class="band-track">
+      <span>More Leads</span><span>Instant Response</span><span>Automatic Follow-Up</span><span>More Conversions</span><span>24/7 AI Voice</span><span>5★ Reviews</span><span>More Revenue</span>
+      <span>More Leads</span><span>Instant Response</span><span>Automatic Follow-Up</span><span>More Conversions</span><span>24/7 AI Voice</span><span>5★ Reviews</span><span>More Revenue</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOUNDER ================= -->
+<section class="founder-sec" id="our_system">
+  <div class="wrap founder-grid">
+    <div class="f-photo rv">
+      <img src="https://virpa.ai/wp-content/uploads/2025/11/AB7E5FBE-FDB5-459E-BF42-4E01A9A9017F-225x300.webp" alt="Ben — Co-Founder of Virpa">
+      <div class="tag">Ben<small>Co-Founder, Virpa</small></div>
+    </div>
+    <div class="founder-copy rv" style="transition-delay:.1s">
+      <span class="label on-white"><i></i>Me, The Owner</span>
+      <h2 class="sec-title">Why I Created <span class="grad-text">This</span></h2>
+      <p>I’m Ben, the Co-Founder of Virpa. I built this system because I needed a smarter, more efficient way to run the sales and marketing operations of my own company. Instead of endlessly spending more on ads, I wanted a system that maximises every lead, follows up automatically, and converts more customers — day and night.</p>
+      <p>After using Virpa inside my own window cleaning company — a business now pushing nearly <strong>£1 million a year</strong> — one thing became painfully clear:</p>
+      <div class="pull-quote">Most businesses aren’t short of leads… they’re short of systems. Virpa fixed that for us.</div>
+      <p>Every feature inside Virpa has been used, refined, and proven in a real business — <strong>not in a lab</strong>, and not by someone who has never built a company. Would you trust a system the founders don’t even use themselves? Neither would I. Virpa runs my entire backend operation — and now it can run yours too.</p>
+      <div class="stats">
+        <div class="stat"><b class="grad-text" data-count="1" data-prefix="£" data-suffix="M">£0M</b><span>Real revenue, real business</span></div>
+        <div class="stat"><b class="grad-text" data-count="24" data-suffix="/7">0/7</b><span>Always-on automation</span></div>
+        <div class="stat"><b class="grad-text" data-count="100" data-suffix="%">0%</b><span>Founder-used &amp; proven</span></div>
+      </div>
+      <a class="watch" href="https://virpa.ai/wp-content/uploads/2025/11/IMG_4176.mp4" target="_blank" rel="noopener">
+        <span class="pl"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+        Watch: Why I Built Virpa
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="features-sec" id="features">
+  <div class="wrap">
+    <div class="rv" style="text-align:center;max-width:700px;margin-inline:auto">
+      <span class="label on-white" style="justify-content:center"><i></i>Capabilities<i></i></span>
+      <h2 class="sec-title">What Virpa Does for <span class="grad-text">Your Business</span></h2>
+      <p class="sec-sub" style="margin-inline:auto">Virpa is a complete sales &amp; marketing automation engine that helps you:</p>
+    </div>
+    <div class="bento">
+      <div class="b-card wide rv"><div class="b-ico"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0l-4-4m4 4l4-4"/><path d="M4 17h16v4H4z"/></svg></div><h3>Capture more leads</h3><p>Turn every visitor, message, and enquiry into a potential customer with smart lead capture across every channel.</p></div>
+      <div class="b-card wide rv" style="transition-delay:.07s"><div class="b-ico"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></div><h3>Respond instantly</h3><p>Never miss a lead again — instant automated responses, twenty-four hours a day, seven days a week.</p></div>
+      <div class="b-card rv"><div class="b-ico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3 6.2"/><path d="M4 18v-6h6"/></svg></div><h3>Follow up automatically</h3><p>Systematic follow-ups that convert more enquiries into customers.</p></div>
+      <div class="b-card rv" style="transition-delay:.07s"><div class="b-ico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><h3>Convert more enquiries</h3><p>Turn interest into revenue with proven conversion systems.</p></div>
+      <div class="b-card rv" style="transition-delay:.14s"><div class="b-ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg></div><h3>Build better relationships</h3><p>Nurture customers into loyal, repeat business — automatically.</p></div>
+      <div class="roi-strip rv">And if you do decide to spend more on ads, Virpa helps you maximise every pound — ensuring the highest possible return on investment, so revenue grows without marketing spend growing with it.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SYSTEMS ================= -->
+<section class="sys-sec">
+  <div class="aurora s1"></div><div class="aurora s2"></div>
+  <div class="wrap" style="position:relative;z-index:1">
+    <div class="rv">
+      <span class="label on-dark"><i></i>The Engine</span>
+      <h2 class="sec-title" style="color:#fff">What’s Included in the <span class="live-text">Virpa System</span></h2>
+      <p class="sec-sub" style="color:var(--on-dark-muted)">Five systems. One engine. Tap each one to see what it takes off your plate.</p>
+    </div>
+    <div class="acc rv">
+      <div class="acc-item active">
+        <button class="acc-head" aria-expanded="true"><span class="acc-num">01</span><h3>Virpa Automated WhatsApp System</h3><span class="acc-x">＋</span></button>
+        <div class="acc-body"><p>Instant replies, automated messaging, follow-ups, quote reminders, booking links, and customer nurturing — all handled without you lifting a finger.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false"><span class="acc-num">02</span><h3>Virpa Automated Website &amp; Follow-Up Engine</h3><span class="acc-x">＋</span></button>
+        <div class="acc-body"><p>Your website becomes a 24/7 sales machine. Lead capture, automatic follow-up, job booking, and lead nurturing all happen automatically.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false"><span class="acc-num">03</span><h3>Virpa Automated Facebook System</h3><span class="acc-x">＋</span></button>
+        <div class="acc-body"><p>Whether leads come from Facebook Ads or your business page, Virpa captures, messages, and follows up with them instantly.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false"><span class="acc-num">04</span><h3>Virpa Automated Review System</h3><span class="acc-x">＋</span></button>
+        <div class="acc-body"><p>Generate more 5★ reviews effortlessly and build the kind of trust that converts more customers before you ever speak to them.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false"><span class="acc-num">05</span><h3>Virpa AI Voice Assistant</h3><span class="acc-x">＋</span></button>
+        <div class="acc-body"><p>Your AI receptionist that answers calls, books jobs, qualifies leads, and follows up — 24/7 — without needing wages, breaks, or holidays.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY ================= -->
+<section id="who_uses_virpa">
+  <div class="wrap why-grid">
+    <div class="why-video rv">
+      <video controls preload="metadata" src="https://virpa.ai/wp-content/uploads/2025/11/IMG_4060.mp4"></video>
+    </div>
+    <div class="rv" style="transition-delay:.1s">
+      <span class="label on-white"><i></i>Who Uses It</span>
+      <h2 class="sec-title">Why Virpa <span class="grad-text">Works</span></h2>
+      <p class="why-quote">Because it was built in a real business, tested in real conditions, and proven to increase revenue.</p>
+      <p class="sec-sub" style="margin-bottom:1.9rem">It runs the backend of my company every single day — and now it can run yours too.</p>
+      <span class="trust-pill"><i class="pulse"></i>Trusted by real business owners</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section class="price-sec" id="book_a_demo">
+  <div class="wrap">
+    <div class="rv" style="text-align:center;max-width:720px;margin-inline:auto">
+      <span class="label on-white" style="justify-content:center"><i></i>See Virpa in Action<i></i></span>
+      <h2 class="sec-title">All 5 Virpa features — <span class="live-text">just £300 a month.</span></h2>
+      <p class="sec-sub" style="margin-inline:auto">No setup fee. No contracts. No hidden costs.</p>
+    </div>
+    <div class="price-grid">
+      <div class="p-card rv">
+        <div class="aurora"></div>
+        <div class="p-inner">
+          <span class="p-tag">Everything Included</span>
+          <div class="p-num">£300<small> / month</small></div>
+          <p class="p-terms">No setup fee &nbsp;·&nbsp; No contracts &nbsp;·&nbsp; No hidden costs</p>
+          <ul class="p-list">
+            <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>Virpa Automated WhatsApp System</li>
+            <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>Virpa Automated Facebook System</li>
+            <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>Virpa Automated Website &amp; Follow-Up Engine</li>
+            <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>Virpa Automated Review System</li>
+            <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>Virpa AI Voice Assistant</li>
+          </ul>
+          <a class="btn btn-white" href="https://go.virpa.ai/widget/booking/uphCNkYisywK9yLTw0RC" target="_blank" rel="noopener">Book a 1-to-1 Demo</a>
+        </div>
+      </div>
+      <div class="book-shell rv" style="transition-delay:.12s">
+        <iframe src="https://go.virpa.ai/widget/booking/uphCNkYisywK9yLTw0RC" title="Book a 1-to-1 Virpa demo" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="final-sec">
+  <div class="wrap">
+    <div class="final-panel rv">
+      <div class="rings" aria-hidden="true"></div>
+      <h2>Ready to Transform<br>Your Business?</h2>
+      <p>Whether you want to scale, streamline, or just get your time back — Virpa does the heavy lifting.</p>
+      <div class="final-trio"><span>More Leads</span><span>More Conversions</span><span>More Revenue</span></div>
+      <div class="final-auto">All automated.</div>
+      <a class="btn btn-white" href="#book_a_demo">Book a 1-to-1 Demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="aurora"></div>
+  <div class="wrap f-grid">
+    <div>
+      <img src="https://virpa.ai/wp-content/uploads/2025/11/0f0a4044d61f6bae1c4a479a9e8aca697b4d9a37-1024x351.png" alt="Virpa">
+      <p>Your Virtual AI Assistant, built to grow your business — built, tested, and proven inside a real company. By business owners, for business owners.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#our_system">Our System</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#who_uses_virpa">Who Uses Virpa</a></li>
+        <li><a href="#book_a_demo">Book a 1-to-1 Demo</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li>my@virpa.ai</li>
+        <li>24/7 AI-Powered Support</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap f-bottom">
+    <span>© 2025 Virpa. All Rights Reserved.</span>
+    <span><a href="https://virpa.ai/terms-conditions/">Terms &amp; Conditions</a> &nbsp;·&nbsp; <a href="https://virpa.ai/privacy-policy/">Privacy Policy</a></span>
+  </div>
+</footer>
+
+<script>
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* scroll progress + sticky nav */
+const prog=document.getElementById('progress'),header=document.getElementById('header');
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  header.classList.toggle('scrolled',scrollY>40);
+},{passive:true});
+
+/* mobile menu */
+const burger=document.getElementById('burger'),menu=document.getElementById('mMenu');
+burger.addEventListener('click',()=>{
+  const o=menu.classList.toggle('open');
+  burger.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);
+});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  menu.classList.remove('open');burger.classList.remove('open');burger.setAttribute('aria-expanded','false');
+}));
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+}),{threshold:.14});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* hero cursor spotlight */
+const hero=document.querySelector('.hero'),spot=document.getElementById('spot');
+if(!reduced&&matchMedia('(pointer:fine)').matches){
+  hero.addEventListener('pointermove',e=>{
+    const r=hero.getBoundingClientRect();
+    spot.style.setProperty('--mx',(e.clientX-r.left)+'px');
+    spot.style.setProperty('--my',(e.clientY-r.top)+'px');
+  });
+}
+
+/* bento cards: cursor-tracked glow + subtle 3D tilt */
+document.querySelectorAll('.b-card').forEach(card=>{
+  card.addEventListener('pointermove',e=>{
+    const r=card.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    card.style.setProperty('--gx',x+'px');card.style.setProperty('--gy',y+'px');
+    if(!reduced){
+      const rx=((y/r.height)-.5)*-5,ry=((x/r.width)-.5)*5;
+      card.style.transform=`perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+    }
+  });
+  card.addEventListener('pointerleave',()=>card.style.transform='');
+});
+
+/* accordion */
+document.querySelectorAll('.acc-item').forEach(item=>{
+  const head=item.querySelector('.acc-head'),body=item.querySelector('.acc-body');
+  const set=open=>{
+    item.classList.toggle('active',open);
+    head.setAttribute('aria-expanded',open);
+    body.style.maxHeight=open?body.scrollHeight+'px':'0px';
+  };
+  set(item.classList.contains('active'));
+  head.addEventListener('click',()=>{
+    const willOpen=!item.classList.contains('active');
+    document.querySelectorAll('.acc-item').forEach(i=>{
+      i.classList.remove('active');i.querySelector('.acc-head').setAttribute('aria-expanded','false');
+      i.querySelector('.acc-body').style.maxHeight='0px';
+    });
+    if(willOpen)set(true);
+  });
+});
+
+/* count-up stats */
+const cu=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;cu.unobserve(e.target);
+  const el=e.target,end=+el.dataset.count,pre=el.dataset.prefix||'',suf=el.dataset.suffix||'';
+  if(reduced){el.textContent=pre+end+suf;return;}
+  const t0=performance.now(),dur=1400;
+  const tick=t=>{
+    const p=Math.min((t-t0)/dur,1),v=Math.round(end*(1-Math.pow(1-p,3)));
+    el.textContent=pre+v+suf;
+    if(p<1)requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>cu.observe(el));
+</script>
+</body>
+</html>
